@@ -11,4 +11,12 @@
 //     ],
 // ],
 return [
+     [
+        'judul' => 'Pesanan', 'ikon' => 'bi-cart3', 'anggota' => 4,
+        'peran' => ['petugas'],
+        'pola'  => ['pesanan', 'pesanan/*'],
+        'sub'   => [
+            ['nama' => 'Buat pesanan', 'url' => '/pesanan/tambah'],
+        ],
+    ],
 ];
