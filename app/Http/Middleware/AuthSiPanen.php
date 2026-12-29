@@ -4,20 +4,20 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class AuthSiPanen
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        $user = session('sipanen_user');
         $isApi = $request->expectsJson() || $request->is('api/*');
 
-        if (!$user) {
+        if (!Auth::check()) {
             if ($isApi) {
                 return response()->json([
-                    'success' => false,
-                    'message' => 'Sesi belum aktif. Silakan login terlebih dahulu.',
+                    'success'  => false,
+                    'message'  => 'Sesi belum aktif. Silakan login terlebih dahulu.',
                     'redirect' => route('login', [], false),
                 ], 401);
             }
@@ -25,7 +25,10 @@ class AuthSiPanen
             return redirect()->route('login');
         }
 
-        if (!empty($roles) && !in_array($user['peran'] ?? '', $roles, true)) {
+        $user = Auth::user();
+        $role = strtolower((string) ($user->role ?? ''));
+
+        if (!empty($roles) && !in_array($role, $roles, true)) {
             $pesan = 'Akses ditolak. Fitur ini hanya untuk peran: ' . implode(', ', array_map('ucfirst', $roles)) . '.';
 
             if ($isApi) {

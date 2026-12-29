@@ -37,7 +37,7 @@ body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;overflow-x:hi
   border-radius:9px;font:600 14px system-ui;cursor:pointer;transition:all .2s;
 }
 .role-btn.active{background:#354024;color:#FFF9ED;box-shadow:0 2px 8px #35402430}
-.role-btn.active.pemimpin-tab{background:#8B4513;color:#FFF9ED}
+.role-btn.active.pimpinan-tab{background:#8B4513;color:#FFF9ED}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;font-weight:600;color:#354024;margin-bottom:6px}
 .field input{
@@ -50,8 +50,8 @@ body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;overflow-x:hi
   background:#354024;color:#FFF9ED;font:600 15px system-ui;cursor:pointer;transition:background .2s,opacity .2s;
 }
 .btn-login:hover:not(:disabled){background:#465530}
-.btn-login.pemimpin-mode{background:#8B4513}
-.btn-login.pemimpin-mode:hover:not(:disabled){background:#73380f}
+.btn-login.pimpinan-mode{background:#8B4513}
+.btn-login.pimpinan-mode:hover:not(:disabled){background:#73380f}
 .btn-login:disabled{opacity:.65;cursor:not-allowed}
 .login-msg{
   margin-top:12px;font-size:13px;text-align:center;
@@ -61,7 +61,7 @@ body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;overflow-x:hi
 .login-msg.ok{color:#2d5a1f}
 .demo-hint{
   margin-top:16px;padding-top:14px;border-top:1px dashed #C6B799;
-  font-size:12px;color:#4C3D19;text-align:center;line-height:1.6;
+  font-size:12px;color:#4C3D19;text-align:center;line-height:1.65;
 }
 .rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-2;mask-image:radial-gradient(ellipse at 50% 50%,transparent 12%,black 48%)}
 .rain i{
@@ -90,15 +90,15 @@ body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;overflow-x:hi
 
     <div class="role-tabs" role="tablist">
       <button type="button" class="role-btn active" id="tab-petugas" onclick="pilihPeran('petugas')">Petugas</button>
-      <button type="button" class="role-btn" id="tab-pemimpin" onclick="pilihPeran('pemimpin')">Pemimpin</button>
+      <button type="button" class="role-btn" id="tab-pimpinan" onclick="pilihPeran('pimpinan')">Pimpinan</button>
     </div>
 
     <form id="login-form" autocomplete="on">
-      <input type="hidden" name="peran" id="input-peran" value="petugas">
+      <input type="hidden" name="role" id="input-role" value="petugas">
 
       <div class="field">
-        <label for="username" id="label-user">Username Petugas</label>
-        <input type="text" id="username" name="username" placeholder="Masukkan username petugas" required autocomplete="username">
+        <label for="email" id="label-email">Email Petugas</label>
+        <input type="email" id="email" name="email" placeholder="petugas@sipanen.test" required autocomplete="email">
       </div>
       <div class="field">
         <label for="password">Kata Sandi</label>
@@ -110,18 +110,17 @@ body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;overflow-x:hi
     </form>
 
     <div class="demo-hint">
-      <strong>Akun Demo:</strong><br>
-      Petugas: <code>petugas</code> / <code>petugas123</code><br>
-      Pemimpin: <code>pemimpin</code> / <code>pemimpin123</code>
+      <strong>Akun dari DatabaseSeeder:</strong><br>
+      Petugas: <code>petugas@sipanen.test</code> / <code>password</code><br>
+      Pimpinan: <code>pimpinan@sipanen.test</code> / <code>password</code>
     </div>
   </div>
 </div>
 
-<!-- Axios CDN (bisa diganti ke bundle Vite jika Anda memakai npm run build) -->
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 <script>
 const apiUrlLogin = "{{ route('api.login', [], false) }}";
-let peranAktif = 'petugas';
+let roleAktif = 'petugas';
 
 const csrfMeta = document.querySelector('meta[name="csrf-token"]');
 if (typeof axios !== 'undefined') {
@@ -139,19 +138,19 @@ function setMsg(text, type) {
   el.className = 'login-msg' + (type ? ' ' + type : '');
 }
 
-function pilihPeran(peran) {
-  peranAktif = peran;
-  const isPemimpin = peran === 'pemimpin';
-  document.getElementById('input-peran').value = peran;
-  document.getElementById('tab-petugas').classList.toggle('active', !isPemimpin);
-  const tabPemimpin = document.getElementById('tab-pemimpin');
-  tabPemimpin.classList.toggle('active', isPemimpin);
-  tabPemimpin.classList.toggle('pemimpin-tab', isPemimpin);
-  document.getElementById('label-user').textContent = isPemimpin ? 'Username Pemimpin' : 'Username Petugas';
-  document.getElementById('username').placeholder = isPemimpin ? 'Masukkan username pemimpin' : 'Masukkan username petugas';
+function pilihPeran(role) {
+  roleAktif = role;
+  const isPimpinan = role === 'pimpinan';
+  document.getElementById('input-role').value = role;
+  document.getElementById('tab-petugas').classList.toggle('active', !isPimpinan);
+  const tabPimpinan = document.getElementById('tab-pimpinan');
+  tabPimpinan.classList.toggle('active', isPimpinan);
+  tabPimpinan.classList.toggle('pimpinan-tab', isPimpinan);
+  document.getElementById('label-email').textContent = isPimpinan ? 'Email Pimpinan' : 'Email Petugas';
+  document.getElementById('email').placeholder = isPimpinan ? 'pimpinan@sipanen.test' : 'petugas@sipanen.test';
   const btn = document.getElementById('btn-submit');
-  btn.textContent = isPemimpin ? 'Masuk sebagai Pemimpin' : 'Masuk sebagai Petugas';
-  btn.classList.toggle('pemimpin-mode', isPemimpin);
+  btn.textContent = isPimpinan ? 'Masuk sebagai Pimpinan' : 'Masuk sebagai Petugas';
+  btn.classList.toggle('pimpinan-mode', isPimpinan);
   setMsg('', '');
 }
 
@@ -164,15 +163,15 @@ document.getElementById('login-form').addEventListener('submit', async function 
   }
 
   const btn = document.getElementById('btn-submit');
-  const labelAsli = peranAktif === 'pemimpin' ? 'Masuk sebagai Pemimpin' : 'Masuk sebagai Petugas';
+  const labelAsli = roleAktif === 'pimpinan' ? 'Masuk sebagai Pimpinan' : 'Masuk sebagai Petugas';
   btn.disabled = true;
   btn.textContent = 'Memproses...';
   setMsg('', '');
 
   try {
     const res = await axios.post(apiUrlLogin, {
-      peran: peranAktif,
-      username: document.getElementById('username').value.trim(),
+      role: roleAktif,
+      email: document.getElementById('email').value.trim(),
       password: document.getElementById('password').value,
     });
 
@@ -188,11 +187,11 @@ document.getElementById('login-form').addEventListener('submit', async function 
     const data = err.response ? err.response.data : null;
 
     if (status === 419) {
-      setMsg('Sesi halaman kedaluwarsa (419). Silakan muat ulang halaman (F5) lalu coba lagi.', 'err');
+      setMsg('Sesi halaman kedaluwarsa (419). Muat ulang halaman (F5) lalu coba lagi.', 'err');
     } else if (data && data.message) {
       setMsg(data.message, 'err');
     } else if (status === 404) {
-      setMsg('Endpoint API /api/login tidak ditemukan (404). Pastikan routes/api.php sudah terpasang di bootstrap/app.php.', 'err');
+      setMsg('Endpoint API /api/login tidak ditemukan (404). Pastikan routes/api.php terdaftar di bootstrap/app.php.', 'err');
     } else {
       setMsg('Gagal menghubungi server API. Pastikan php artisan serve sedang berjalan.', 'err');
     }

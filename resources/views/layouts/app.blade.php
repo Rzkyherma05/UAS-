@@ -54,7 +54,7 @@ section{margin-left:var(--w);transition:margin .3s;min-height:100dvh;display:fle
   padding:6px 12px;border-radius:999px;background:#F6EFE2;border:1px solid #35402422;font-size:13px;
 }
 .topbar-dot{width:8px;height:8px;border-radius:50%;background:#354024;flex:none}
-.topbar-dot.pemimpin{background:#8B4513}
+.topbar-dot.pimpinan{background:#8B4513}
 .topbar-role{
   font-size:11px;text-transform:uppercase;letter-spacing:.06em;
   color:#4C3D19;padding-left:8px;border-left:1px solid #35402426;
@@ -66,7 +66,7 @@ p{color:#4C3D19;margin:0}
   display:inline-block;padding:5px 14px;border-radius:999px;
   background:#354024;color:#FFF9ED;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;
 }
-.role-badge.pemimpin{background:#8B4513}
+.role-badge.pimpinan{background:#8B4513}
 .flash{
   width:min(820px,100%);margin:0 auto 4px;padding:12px 16px;border-radius:12px;
   font-size:14px;text-align:left;line-height:1.45;
@@ -108,10 +108,10 @@ footer{justify-content:space-between;background:#354024;color:#E5D7C4;padding:22
 @stack('styles')
 </head>
 <body>
-@php $peranUser = session('sipanen_user.peran', 'petugas'); @endphp
-@include('partials.sidebar', ['peranUser' => $peranUser])
+@php $roleUser = auth()->user()->role ?? 'petugas'; @endphp
+@include('partials.sidebar', ['roleUser' => $roleUser])
 <section>
-  @include('partials.navbar', ['peranUser' => $peranUser])
+  @include('partials.navbar', ['roleUser' => $roleUser])
   <main>
     <div class="rain" id="rain-main" aria-hidden="true"></div>
     <div id="api-flash" class="flash hidden" role="status"></div>

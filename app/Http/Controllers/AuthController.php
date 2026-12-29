@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
+
 class AuthController extends Controller
 {
     public function showLogin()
     {
-        if (session()->has('sipanen_user')) {
+        if (Auth::check()) {
             return redirect()->route('beranda');
         }
 
@@ -15,6 +17,6 @@ class AuthController extends Controller
 
     public function beranda()
     {
-        return view('beranda', ['user' => session('sipanen_user')]);
+        return view('beranda', ['user' => Auth::user()]);
     }
 }

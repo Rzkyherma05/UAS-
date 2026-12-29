@@ -5,24 +5,27 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class AuthApiController extends Controller
 {
     /**
      * POST /api/login
-     * Validasi peran (petugas / pemimpin), username, dan kata sandi.
+     * Autentikasi langsung ke tabel database `users` menggunakan Auth::attempt()
+     * dan validasi kolom `role` (petugas | pimpinan).
      */
     public function login(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'peran'    => 'required|in:petugas,pemimpin',
-            'username' => 'required|string|max:60',
+            'role'     => 'required|in:petugas,pimpinan',
+            'email'    => 'required|email|max:120',
             'password' => 'required|string|max:100',
         ], [
-            'peran.required'    => 'Silakan pilih peran terlebih dahulu.',
-            'peran.in'          => 'Peran harus petugas atau pemimpin.',
-            'username.required' => 'Username wajib diisi.',
+            'role.required'     => 'Silakan pilih peran terlebih dahulu.',
+            'role.in'           => 'Peran harus petugas atau pimpinan.',
+            'email.required'    => 'Email wajib diisi.',
+            'email.email'       => 'Format email tidak valid.',
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
@@ -34,69 +37,60 @@ class AuthApiController extends Controller
             ], 422);
         }
 
-        // Akun demo sementara — ganti bagian ini dengan query Eloquent User & Hash::check()
-        // saat sudah terhubung ke tabel database MySQL sipanen.
-        $akun = [
-            'petugas' => [
-                'user' => 'petugas',
-                'pass' => 'petugas123',
-                'nama' => 'Petugas Lapangan',
-            ],
-            'pemimpin' => [
-                'user' => 'pemimpin',
-                'pass' => 'pemimpin123',
-                'nama' => 'Pemimpin Cabang',
-            ],
-        ];
-
-        $peran    = (string) $request->input('peran');
-        $username = trim((string) $request->input('username'));
+        $role     = (string) $request->input('role');
+        $email    = trim((string) $request->input('email'));
         $password = (string) $request->input('password');
-        $target   = $akun[$peran];
 
-        if ($username === $target['user'] && hash_equals($target['pass'], $password)) {
-            $request->session()->regenerate();
-            $userData = [
-                'username' => $target['user'],
-                'nama'     => $target['nama'],
-                'peran'    => $peran,
-            ];
-            session(['sipanen_user' => $userData]);
-
+        if (!Auth::attempt(['email' => $email, 'password' => $password, 'role' => $role])) {
             return response()->json([
-                'success'    => true,
-                'message'    => 'Login berhasil. Mengalihkan ke beranda...',
-                'user'       => $userData,
-                'redirect'   => route('beranda', [], false),
-                'csrf_token' => csrf_token(),
-            ], 200);
+                'success' => false,
+                'message' => "Email, kata sandi, atau peran {$role} tidak cocok.",
+            ], 401);
         }
 
+        $request->session()->regenerate();
+        $user = Auth::user();
+
         return response()->json([
-            'success' => false,
-            'message' => "Username atau kata sandi {$peran} salah.",
-        ], 401);
+            'success'    => true,
+            'message'    => 'Login berhasil. Mengalihkan ke beranda...',
+            'user'       => [
+                'id'    => $user->id,
+                'name'  => $user->name,
+                'email' => $user->email,
+                'role'  => $user->role,
+            ],
+            'redirect'   => route('beranda', [], false),
+            'csrf_token' => csrf_token(),
+        ], 200);
     }
 
     /**
      * GET /api/me
-     * Mengambil informasi akun yang sedang login.
+     * Mengambil profil user yang sedang login dari database.
      */
     public function me(): JsonResponse
     {
+        $user = Auth::user();
+
         return response()->json([
             'success' => true,
-            'user'    => session('sipanen_user'),
+            'user'    => [
+                'id'    => $user->id,
+                'name'  => $user->name,
+                'email' => $user->email,
+                'role'  => $user->role,
+            ],
         ], 200);
     }
 
     /**
      * POST /api/logout
-     * Mengakhiri sesi dan mengembalikan URL halaman login.
+     * Keluar dari sesi Laravel.
      */
     public function logout(Request $request): JsonResponse
     {
-        $request->session()->forget('sipanen_user');
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

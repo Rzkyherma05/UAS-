@@ -7,24 +7,23 @@ use App\Http\Middleware\AuthSiPanen;
 
 /*
 |--------------------------------------------------------------------------
-| SiPanen REST API Routes
+| SiPanen REST API Routes (Database MySQL)
 |--------------------------------------------------------------------------
-| Middleware 'web' dipasang agar endpoint API memakai session & CSRF token
-| yang sama dengan halaman Blade saat dipanggil lewat Axios (same-origin),
-| tanpa perlu menginstal Sanctum atau mengubah bootstrap/app.php.
+| Menggunakan middleware 'web' agar session Laravel (Auth::attempt) dan
+| CSRF token sinkron langsung saat dipanggil lewat Axios.
 */
 Route::middleware(['web'])->group(function () {
     // Autentikasi publik
     Route::post('/login', [AuthApiController::class, 'login'])->name('api.login');
 
-    // Endpoint terproteksi (Petugas & Pemimpin)
-    Route::middleware(AuthSiPanen::class)->group(function () {
+    // Endpoint terproteksi (Petugas & Pimpinan)
+    Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
         Route::post('/logout', [AuthApiController::class, 'logout'])->name('api.logout');
         Route::get('/me', [AuthApiController::class, 'me'])->name('api.me');
 
-        // Ringkasan & daftar pesanan (bisa dipantau kedua peran)
         Route::get('/ringkasan', [PesananApiController::class, 'ringkasan'])->name('api.ringkasan');
         Route::get('/pesanan', [PesananApiController::class, 'index'])->name('api.pesanan.index');
+        Route::get('/master', [PesananApiController::class, 'master'])->name('api.master');
     });
 
     // Endpoint khusus Petugas (tambah & hapus pesanan)

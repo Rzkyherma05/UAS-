@@ -1,4 +1,4 @@
-@php $peranUser = $peranUser ?? session('sipanen_user.peran', 'petugas'); @endphp
+@php $roleUser = $roleUser ?? (auth()->user()->role ?? 'petugas'); @endphp
 <aside>
   <button id="toggle-menu" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <nav id="menu">
@@ -8,8 +8,8 @@
     </a>
 
     <div class="user-pill">
-      <span>{{ $peranUser === 'pemimpin' ? 'Pemimpin' : 'Petugas' }}</span>
-      <strong>{{ session('sipanen_user.nama') }}</strong>
+      <span>{{ $roleUser === 'pimpinan' ? 'Pimpinan' : 'Petugas' }}</span>
+      <strong>{{ auth()->user()->name ?? '-' }}</strong>
     </div>
 
     <div class="nav-links">
@@ -17,7 +17,7 @@
         <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
         Beranda
       </a>
-      @if($peranUser === 'petugas')
+      @if($roleUser === 'petugas')
         <a class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}" href="{{ route('pesanan.tambah') }}">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           Tambah Pesanan

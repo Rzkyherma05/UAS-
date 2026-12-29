@@ -5,7 +5,7 @@
 @push('styles')
 <style>
 .card-form{
-  width:min(540px,100%);background:#F6EFE2;border:1.5px solid #35402426;
+  width:min(560px,100%);background:#F6EFE2;border:1.5px solid #35402426;
   border-radius:20px;padding:28px 26px;box-shadow:0 18px 42px #3540241f;
   text-align:left;
 }
@@ -16,11 +16,11 @@
 .card-sub{font-size:14px;color:#4C3D19;margin:0 0 20px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;font-weight:600;color:#354024;margin-bottom:6px}
-.field input,.field textarea{
+.field input,.field select{
   width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #C6B799;
   background:#FFFDF8;color:#354024;font:15px system-ui;outline:none;transition:border-color .2s;
 }
-.field input:focus,.field textarea:focus{border-color:#354024}
+.field input:focus,.field select:focus{border-color:#354024}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:520px){.grid-2{grid-template-columns:1fr}}
 .err-text{color:#9b2c1a;font-size:12px;margin-top:4px;display:block;min-height:15px}
@@ -37,56 +37,61 @@
   display:inline-flex;align-items:center;justify-content:center;
 }
 .btn-secondary:hover{background:#E5D7C4}
-.recent-box{
-  width:min(540px,100%);background:#F6EFE2;border:1.5px solid #35402422;
-  border-radius:16px;padding:18px 20px;text-align:left;margin-top:6px;
-}
-.recent-box h3{font-family:Georgia,serif;font-weight:normal;font-size:19px;margin:0 0 10px;color:#354024}
-.recent-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.recent-item{
-  padding:9px 12px;border-radius:10px;background:#FFFDF8;border:1px solid #35402418;
-  font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-}
-.recent-item strong{color:#354024}
-.recent-meta{color:#4C3D19}
 </style>
 @endpush
 
 @section('content')
   <div class="card-form">
     <h2>Tambah Pesanan Distribusi</h2>
-    <p class="card-sub">Khusus Petugas — dikirim ke REST API via Axios tanpa memuat ulang halaman.</p>
+    <p class="card-sub">Khusus Petugas — data langsung disimpan ke tabel <code>pesanan</code> via Axios API.</p>
 
     <form id="form-pesanan">
       <div class="field">
-        <label for="nama_penerima">Nama Penerima / Mitra</label>
-        <input type="text" id="nama_penerima" name="nama_penerima" placeholder="Contoh: Pasar Induk / Koperasi Tani" required>
-        <span class="err-text" id="err-nama_penerima"></span>
+        <label for="pengecer_id">Pengecer</label>
+        <select id="pengecer_id" name="pengecer_id" required>
+          <option value="">Memuat data pengecer...</option>
+        </select>
+        <span class="err-text" id="err-pengecer_id"></span>
       </div>
 
       <div class="field">
-        <label for="komoditas">Komoditas</label>
-        <input type="text" id="komoditas" name="komoditas" placeholder="Contoh: Beras Pandan Wangi" required>
-        <span class="err-text" id="err-komoditas"></span>
+        <label for="petani_id">Petani</label>
+        <select id="petani_id" name="petani_id" required>
+          <option value="">Memuat data petani...</option>
+        </select>
+        <span class="err-text" id="err-petani_id"></span>
+      </div>
+
+      <div class="field">
+        <label for="komoditas_id">Komoditas</label>
+        <select id="komoditas_id" name="komoditas_id" required>
+          <option value="">Memuat data komoditas...</option>
+        </select>
+        <span class="err-text" id="err-komoditas_id"></span>
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label for="jumlah_kg">Jumlah (kg)</label>
-          <input type="number" id="jumlah_kg" name="jumlah_kg" min="1" step="0.5" placeholder="Contoh: 100" required>
-          <span class="err-text" id="err-jumlah_kg"></span>
+          <label for="jumlah_pesan">Jumlah Pesan (kg)</label>
+          <input type="number" id="jumlah_pesan" name="jumlah_pesan" min="0.01" step="0.01" placeholder="Contoh: 100" required>
+          <span class="err-text" id="err-jumlah_pesan"></span>
         </div>
         <div class="field">
-          <label for="tanggal_kirim">Tanggal Kirim</label>
-          <input type="date" id="tanggal_kirim" name="tanggal_kirim" value="{{ date('Y-m-d') }}" required>
-          <span class="err-text" id="err-tanggal_kirim"></span>
+          <label for="tanggal_pesan">Tanggal Pesan</label>
+          <input type="date" id="tanggal_pesan" name="tanggal_pesan" value="{{ date('Y-m-d') }}" required>
+          <span class="err-text" id="err-tanggal_pesan"></span>
         </div>
       </div>
 
       <div class="field">
-        <label for="catatan">Catatan (Opsional)</label>
-        <textarea id="catatan" name="catatan" rows="3" placeholder="Alamat pengiriman atau catatan tambahan..."></textarea>
-        <span class="err-text" id="err-catatan"></span>
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="baru" selected>Baru</option>
+          <option value="sebagian">Sebagian</option>
+          <option value="selesai">Selesai</option>
+          <option value="batal">Batal</option>
+        </select>
+        <span class="err-text" id="err-status"></span>
       </div>
 
       <div class="form-actions">
@@ -95,20 +100,13 @@
       </div>
     </form>
   </div>
-
-  <div class="recent-box">
-    <h3>3 Pesanan Terbaru</h3>
-    <ul class="recent-list" id="recent-list">
-      <li class="recent-meta">Memuat data dari API...</li>
-    </ul>
-  </div>
 @endsection
 
 @push('scripts')
 <script>
+const apiMaster = "{{ route('api.master', [], false) }}";
 const apiStore = "{{ route('api.pesanan.store', [], false) }}";
-const apiIndex = "{{ route('api.pesanan.index', [], false) }}";
-const fields = ['nama_penerima', 'komoditas', 'jumlah_kg', 'tanggal_kirim', 'catatan'];
+const fields = ['pengecer_id', 'petani_id', 'komoditas_id', 'jumlah_pesan', 'tanggal_pesan', 'status'];
 
 function bersihkanError() {
   fields.forEach(f => {
@@ -117,38 +115,29 @@ function bersihkanError() {
   });
 }
 
-async function muatTerbaru() {
+function isiSelect(id, list, placeholderKosong) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = '';
+  const def = document.createElement('option');
+  def.value = '';
+  def.textContent = list.length ? '-- Pilih --' : placeholderKosong;
+  sel.append(def);
+  list.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.id;
+    opt.textContent = item.nama;
+    sel.append(opt);
+  });
+}
+
+async function muatMaster() {
   if (typeof axios === 'undefined') return;
-  const list = document.getElementById('recent-list');
   try {
-    const res = await axios.get(apiIndex);
-    const items = ((res.data && res.data.data) || []).slice(0, 3);
-    list.innerHTML = '';
-
-    if (items.length === 0) {
-      const li = document.createElement('li');
-      li.className = 'recent-meta';
-      li.textContent = 'Belum ada pesanan tersimpan.';
-      list.append(li);
-      return;
-    }
-
-    items.forEach(item => {
-      const li = document.createElement('li');
-      li.className = 'recent-item';
-
-      const kiri = document.createElement('span');
-      const strong = document.createElement('strong');
-      strong.textContent = item.nama_penerima || '-';
-      kiri.append(strong, document.createTextNode(' — ' + (item.komoditas || '-')));
-
-      const kanan = document.createElement('span');
-      kanan.className = 'recent-meta';
-      kanan.textContent = (item.jumlah_kg || 0) + ' kg • ' + (item.tanggal_kirim || '-');
-
-      li.append(kiri, kanan);
-      list.append(li);
-    });
+    const res = await axios.get(apiMaster);
+    const data = (res.data && res.data.data) || {};
+    isiSelect('pengecer_id', data.pengecer || [], 'Belum ada data di tabel pengecer');
+    isiSelect('petani_id', data.petani || [], 'Belum ada data di tabel petani');
+    isiSelect('komoditas_id', data.komoditas || [], 'Belum ada data di tabel komoditas');
   } catch (err) {
     if (err.response && err.response.status === 401) {
       window.location.href = '/login';
@@ -171,19 +160,19 @@ document.getElementById('form-pesanan').addEventListener('submit', async functio
   btn.textContent = 'Menyimpan...';
 
   const payload = {
-    nama_penerima: document.getElementById('nama_penerima').value.trim(),
-    komoditas: document.getElementById('komoditas').value.trim(),
-    jumlah_kg: document.getElementById('jumlah_kg').value,
-    tanggal_kirim: document.getElementById('tanggal_kirim').value,
-    catatan: document.getElementById('catatan').value.trim(),
+    pengecer_id: document.getElementById('pengecer_id').value,
+    petani_id: document.getElementById('petani_id').value,
+    komoditas_id: document.getElementById('komoditas_id').value,
+    jumlah_pesan: document.getElementById('jumlah_pesan').value,
+    tanggal_pesan: document.getElementById('tanggal_pesan').value,
+    status: document.getElementById('status').value,
   };
 
   try {
     const res = await axios.post(apiStore, payload);
     window.showFlash('success', (res.data && res.data.message) || 'Pesanan berhasil disimpan.');
     document.getElementById('form-pesanan').reset();
-    document.getElementById('tanggal_kirim').value = "{{ date('Y-m-d') }}";
-    await muatTerbaru();
+    document.getElementById('tanggal_pesan').value = "{{ date('Y-m-d') }}";
   } catch (err) {
     const status = err.response ? err.response.status : 0;
     const data = err.response ? err.response.data : null;
@@ -212,6 +201,6 @@ document.getElementById('form-pesanan').addEventListener('submit', async functio
   }
 });
 
-muatTerbaru();
+muatMaster();
 </script>
 @endpush

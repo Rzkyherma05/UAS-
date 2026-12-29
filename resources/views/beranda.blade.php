@@ -6,7 +6,7 @@
 <style>
 .hero-wrap{max-width:680px;margin:0 auto 12px}
 .stats-grid{
-  width:min(820px,100%);
+  width:min(860px,100%);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
   margin-top:8px;
 }
@@ -18,7 +18,7 @@
 .stat-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#4C3D19;margin-bottom:6px}
 .stat-val{font-family:Georgia,serif;font-size:30px;color:#354024;line-height:1.1}
 .panel-card{
-  width:min(820px,100%);background:#F6EFE2;border:1.5px solid #35402422;
+  width:min(860px,100%);background:#F6EFE2;border:1.5px solid #35402422;
   border-radius:18px;padding:22px 20px;box-shadow:0 14px 36px #35402416;
   text-align:left;margin-top:8px;
 }
@@ -45,25 +45,30 @@
 .btn-del:hover:not(:disabled){background:#f1cbc2}
 .btn-del:disabled{opacity:.6;cursor:not-allowed}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
 th,td{padding:10px 10px;border-bottom:1px solid #3540241c;text-align:left;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#4C3D19;background:#E5D7C455}
 tbody tr:last-child td{border-bottom:0}
+.status-pill{
+  display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.04em;background:#E5D7C4;color:#354024;
+}
+.status-pill.selesai{background:#dce8ca;color:#283d19}
+.status-pill.batal{background:#f8dfd9;color:#8c2414}
 .muted-note{font-size:13px;color:#4C3D19;padding:14px 4px;text-align:center}
-.catatan-kecil{display:block;font-size:12px;color:#6c5c34;margin-top:2px}
 </style>
 @endpush
 
 @section('content')
-  @php $isPemimpin = ($user['peran'] ?? 'petugas') === 'pemimpin'; @endphp
+  @php $isPimpinan = (auth()->user()->role ?? 'petugas') === 'pimpinan'; @endphp
   <div class="hero-wrap">
-    <div class="role-badge {{ $isPemimpin ? 'pemimpin' : '' }}">
-      Panel {{ $isPemimpin ? 'Pemimpin' : 'Petugas' }}
+    <div class="role-badge {{ $isPimpinan ? 'pimpinan' : '' }}">
+      Panel {{ $isPimpinan ? 'Pimpinan' : 'Petugas' }}
     </div>
-    <h1>Selamat Datang, {{ $isPemimpin ? 'Pemimpin' : 'Petugas' }}</h1>
+    <h1>Selamat Datang, {{ auth()->user()->name ?? ($isPimpinan ? 'Pimpinan' : 'Petugas') }}</h1>
     <p>
-      {{ $isPemimpin
-          ? 'Pantau laporan dan ringkasan distribusi hasil tanam SiPanen secara langsung melalui API.'
+      {{ $isPimpinan
+          ? 'Pantau laporan dan ringkasan distribusi hasil tanam SiPanen langsung dari database.'
           : 'Kelola pencatatan dan distribusi hasil tanam SiPanen dari menu sebelah kiri.' }}
     </p>
   </div>
@@ -78,17 +83,17 @@ tbody tr:last-child td{border-bottom:0}
       <div class="stat-val" id="stat-kg">...</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Mitra Penerima</div>
-      <div class="stat-val" id="stat-mitra">...</div>
+      <div class="stat-label">Pengecer Terdaftar</div>
+      <div class="stat-val" id="stat-pengecer">...</div>
     </div>
   </div>
 
   <div class="panel-card">
     <div class="panel-head">
-      <h2>Daftar Distribusi Hasil Tanam</h2>
+      <h2>Daftar Pesanan Distribusi</h2>
       <div class="head-actions">
         <button type="button" class="btn-sm" onclick="muatData()">Muat Ulang</button>
-        @if(!$isPemimpin)
+        @if(!$isPimpinan)
           <a href="{{ route('pesanan.tambah') }}" class="btn-sm primary">+ Tambah Pesanan</a>
         @endif
       </div>
@@ -98,18 +103,21 @@ tbody tr:last-child td{border-bottom:0}
       <table>
         <thead>
           <tr>
-            <th>Penerima / Mitra</th>
+            <th>Kode</th>
+            <th>Pengecer</th>
+            <th>Petani</th>
             <th>Komoditas</th>
             <th>Jumlah</th>
-            <th>Tgl Kirim</th>
-            @if(!$isPemimpin)
+            <th>Tgl Pesan</th>
+            <th>Status</th>
+            @if(!$isPimpinan)
               <th>Aksi</th>
             @endif
           </tr>
         </thead>
         <tbody id="tbody-pesanan">
           <tr>
-            <td colspan="{{ $isPemimpin ? 4 : 5 }}" class="muted-note">Memuat data dari API...</td>
+            <td colspan="{{ $isPimpinan ? 7 : 8 }}" class="muted-note">Memuat data dari database...</td>
           </tr>
         </tbody>
       </table>
@@ -119,7 +127,7 @@ tbody tr:last-child td{border-bottom:0}
 
 @push('scripts')
 <script>
-const isPemimpin = @json($isPemimpin);
+const isPimpinan = @json($isPimpinan);
 const apiRingkasan = "{{ route('api.ringkasan', [], false) }}";
 const apiPesanan = "{{ route('api.pesanan.index', [], false) }}";
 
@@ -143,7 +151,7 @@ async function muatData() {
     const stat = (resRingkasan.data && resRingkasan.data.data) || {};
     document.getElementById('stat-pesanan').textContent = formatAngka(stat.total_pesanan);
     document.getElementById('stat-kg').textContent = formatAngka(stat.total_kg);
-    document.getElementById('stat-mitra').textContent = formatAngka(stat.total_mitra);
+    document.getElementById('stat-pengecer').textContent = formatAngka(stat.total_pengecer);
 
     const items = (resPesanan.data && resPesanan.data.data) || [];
     tbody.innerHTML = '';
@@ -151,9 +159,9 @@ async function muatData() {
     if (items.length === 0) {
       const tr = document.createElement('tr');
       const td = document.createElement('td');
-      td.colSpan = isPemimpin ? 4 : 5;
+      td.colSpan = isPimpinan ? 7 : 8;
       td.className = 'muted-note';
-      td.textContent = 'Belum ada data pesanan distribusi.';
+      td.textContent = (resPesanan.data && resPesanan.data.warning) || 'Belum ada data pesanan di database.';
       tr.append(td);
       tbody.append(tr);
       return;
@@ -162,27 +170,29 @@ async function muatData() {
     items.forEach(item => {
       const tr = document.createElement('tr');
 
-      const tdPenerima = document.createElement('td');
-      tdPenerima.textContent = item.nama_penerima || '-';
-      if (item.catatan) {
-        const note = document.createElement('span');
-        note.className = 'catatan-kecil';
-        note.textContent = item.catatan;
-        tdPenerima.append(note);
-      }
+      const cols = [
+        item.kode || '-',
+        item.pengecer_nama || '-',
+        item.petani_nama || '-',
+        item.komoditas_nama || '-',
+        formatAngka(item.jumlah_pesan) + ' kg',
+        item.tanggal_pesan || '-',
+      ];
 
-      const tdKomoditas = document.createElement('td');
-      tdKomoditas.textContent = item.komoditas || '-';
+      cols.forEach(val => {
+        const td = document.createElement('td');
+        td.textContent = val;
+        tr.append(td);
+      });
 
-      const tdJumlah = document.createElement('td');
-      tdJumlah.textContent = formatAngka(item.jumlah_kg) + ' kg';
+      const tdStatus = document.createElement('td');
+      const pill = document.createElement('span');
+      pill.className = 'status-pill ' + (item.status || 'baru');
+      pill.textContent = item.status || 'baru';
+      tdStatus.append(pill);
+      tr.append(tdStatus);
 
-      const tdTanggal = document.createElement('td');
-      tdTanggal.textContent = item.tanggal_kirim || '-';
-
-      tr.append(tdPenerima, tdKomoditas, tdJumlah, tdTanggal);
-
-      if (!isPemimpin) {
+      if (!isPimpinan) {
         const tdAksi = document.createElement('td');
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -203,19 +213,11 @@ async function muatData() {
     const msg = (err.response && err.response.data && err.response.data.message)
       || 'Gagal memuat data dari API.';
     window.showFlash('error', msg);
-    tbody.innerHTML = '';
-    const tr = document.createElement('tr');
-    const td = document.createElement('td');
-    td.colSpan = isPemimpin ? 4 : 5;
-    td.className = 'muted-note';
-    td.textContent = msg;
-    tr.append(td);
-    tbody.append(tr);
   }
 }
 
 async function hapusPesanan(id, btn) {
-  if (!confirm('Hapus pesanan distribusi ini?')) return;
+  if (!confirm('Hapus pesanan distribusi ini dari database?')) return;
   btn.disabled = true;
   btn.textContent = '...';
   try {
