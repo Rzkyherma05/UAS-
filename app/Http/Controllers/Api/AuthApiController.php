@@ -12,18 +12,15 @@ class AuthApiController extends Controller
 {
     /**
      * POST /api/login
-     * Autentikasi langsung ke tabel database `users` menggunakan Auth::attempt()
-     * dan validasi kolom `role` (petugas | pimpinan).
+     * Autentikasi langsung ke tabel database `users` menggunakan Auth::attempt().
+     * Peran (petugas | pimpinan) otomatis terbaca dari kolom `role` pada akun yang login.
      */
     public function login(Request $request): JsonResponse
     {
         $validator = Validator::make($request->all(), [
-            'role'     => 'required|in:petugas,pimpinan',
             'email'    => 'required|email|max:120',
             'password' => 'required|string|max:100',
         ], [
-            'role.required'     => 'Silakan pilih peran terlebih dahulu.',
-            'role.in'           => 'Peran harus petugas atau pimpinan.',
             'email.required'    => 'Email wajib diisi.',
             'email.email'       => 'Format email tidak valid.',
             'password.required' => 'Kata sandi wajib diisi.',
@@ -37,14 +34,13 @@ class AuthApiController extends Controller
             ], 422);
         }
 
-        $role     = (string) $request->input('role');
         $email    = trim((string) $request->input('email'));
         $password = (string) $request->input('password');
 
-        if (!Auth::attempt(['email' => $email, 'password' => $password, 'role' => $role])) {
+        if (!Auth::attempt(['email' => $email, 'password' => $password])) {
             return response()->json([
                 'success' => false,
-                'message' => "Email, kata sandi, atau peran {$role} tidak cocok.",
+                'message' => 'Email atau kata sandi salah.',
             ], 401);
         }
 
