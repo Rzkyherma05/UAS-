@@ -6,6 +6,10 @@ use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\KurirController;
 use App\Http\Controllers\PesananController;
 use App\Http\Middleware\AuthSiPanen;
+use App\Models\Petani;
+use App\Models\Komoditas;
+use App\Models\Lahan;
+use App\Models\StokPanen;
 
 // Redirect root ke /beranda (jika belum login otomatis diarahkan ke /login)
 Route::redirect('/', '/beranda');
@@ -19,8 +23,56 @@ Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
 
     // Sementara: tampilkan langsung view anggota lain tanpa mengubah kodingan mereka
     Route::view('/armada', 'index')->name('armada.index');
-    Route::view('/master-petani', 'master')->name('master.petani');
-    Route::get('/master-pengecer', fn () => view()->file(resource_path('views/master.pengecer.php')))->name('master.pengecer');
+    Route::get('/master-petani', function () {
+    return view('master', [
+        'halaman' => 'petani',
+        'petaniList' => Petani::paginate(10),
+        'cari' => request('cari', ''),
+    ]);
+})->name('master.petani');
+Route::get('/petani', function () {
+    return view('master', [
+        'halaman' => 'petani',
+        'petaniList' => Petani::paginate(10),
+        'cari' => request('cari', ''),
+    ]);
+})->name('petani.index');
+Route::get('/petani/tambah', function () {
+     return view('master', [
+         'halaman' => 'petani-form',
+         'petani' => new Petani(),
+     ]);
+ })->name('petani.create');
+ Route::get('/petani/{petani}/edit', function (Petani $petani) {
+     return view('master', [
+         'halaman' => 'petani-form',
+         'petani' => $petani,
+     ]);
+ })->name('petani.edit');
+ Route::delete('/petani/{petani}', function (Petani $petani) {
+    $petani->delete();
+    return redirect()->route('petani.index')->with('status', 'Data petani berhasil dihapus.');
+ })->name('petani.destroy');
+ // Tab Navigasi Master Lainnya
+    Route::get('/master-komoditas', function () {
+        return view('master', [
+            'halaman' => 'komoditas',
+            'komoditas' => Komoditas::all(),
+        ]);
+ })->name('komoditas.index');
+ Route::get('/lahan', function () {
+     return view('master', [
+         'halaman' => 'lahan',
+         'lahan' => Lahan::all(),
+     ]);
+ })->name('lahan.index');
+    Route::get('/stok-panen', function () {
+        return view('master', [
+            'halaman' => 'stok-panen',
+            'stokPanen' => StokPanen::all(),
+        ]);
+ })->name('stok-panen.index');
+ Route::get('/master-pengecer', fn () => view()->file(resource_path('views/master.pengecer.php')))->name('master.pengecer');
 });
 
 // Halaman dalam khusus Petugas
