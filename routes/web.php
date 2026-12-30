@@ -20,3 +20,4 @@ Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
 Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/pesanan/tambah', [PesananController::class, 'create'])->name('pesanan.tambah');
 });
+Route::view('/pengecer', 'master.pengecer');
