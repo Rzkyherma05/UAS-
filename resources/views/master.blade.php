@@ -27,3 +27,38 @@
         <a class="nav-link {{ str_starts_with($halaman, 'lahan') ? 'active' : '' }}" href="{{ route('lahan.index') }}">Lahan</a>
         <a class="nav-link {{ str_starts_with($halaman, 'stok-panen') ? 'active' : '' }}" href="{{ route('stok-panen.index') }}">Stok hasil panen</a>
     </nav>
+    @if (session('status'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('status') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+        </div>
+    @endif
+    @if (session('error'))
+        <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
+    @endif
+    @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+            <p class="fw-semibold mb-1">Periksa kembali data yang dimasukkan:</p>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @if ($halaman === 'petani')
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+                    <form method="GET" action="{{ route('petani.index') }}" class="d-flex gap-2" role="search">
+                        <label class="visually-hidden" for="cari">Cari nama, desa, atau nomor HP</label>
+                        <input id="cari" name="cari" type="search" class="form-control"
+                               placeholder="Cari nama, desa, atau nomor HP" value="{{ $cari }}">
+                        <button class="btn btn-outline-success" type="submit"><i class="bi bi-search me-1"></i>Cari</button>
+                    </form>
+                    <a class="btn btn-success" href="{{ route('petani.create') }}">
+                        <i class="bi bi-plus-lg me-1"></i>Tambah petani
+                    </a>
+                </div>
+                
