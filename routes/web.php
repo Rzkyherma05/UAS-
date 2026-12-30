@@ -16,6 +16,11 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 // Halaman dalam bersama: Petugas & Pimpinan
 Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
     Route::get('/beranda', [AuthController::class, 'beranda'])->name('beranda');
+
+    // Sementara: tampilkan langsung view anggota lain tanpa mengubah kodingan mereka
+    Route::view('/armada', 'index')->name('armada.index');
+    Route::view('/master-petani', 'master')->name('master.petani');
+    Route::get('/master-pengecer', fn () => view()->file(resource_path('views/master.pengecer.php')))->name('master.pengecer');
 });
 
 // Halaman dalam khusus Petugas

@@ -35,6 +35,18 @@
           Kurir
         </a>
       @endif
+      <a class="nav-link {{ request()->routeIs('armada.*') ? 'active' : '' }}" href="{{ route('armada.index') }}">
+        <svg viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
+        Armada
+      </a>
+      <a class="nav-link {{ request()->routeIs('master.petani') ? 'active' : '' }}" href="{{ route('master.petani') }}">
+        <svg viewBox="0 0 24 24"><path d="M12 21v-7C5 14 3 10 3 6q9 0 9 8C12 6 16 3 22 3q0 11-10 11"/></svg>
+        Master Petani
+      </a>
+      <a class="nav-link {{ request()->routeIs('master.pengecer') ? 'active' : '' }}" href="{{ route('master.pengecer') }}">
+        <svg viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M5 9v10h14V9M9 19v-6h6v6"/></svg>
+        Master Pengecer
+      </a>
     </div>
 
     <button type="button" class="btn-logout" id="btn-logout" onclick="prosesLogout()">
