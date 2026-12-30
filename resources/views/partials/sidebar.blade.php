@@ -18,9 +18,8 @@
         Beranda
       </a>
       @if($roleUser === 'petugas')
-        <a class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}" href="{{ route('pesanan.tambah') }}">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          Tambah Pesanan
+        @include('partials.pesanan-menu')
+
         </a>
         <a class="nav-link {{ request()->routeIs('kendaraan.*') ? 'active' : '' }}" href="{{ route('kendaraan.index') }}">
           <svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6M5 13h14v6H5zM7 19v2m10-2v2M7 13v-2m10 2v-2"/></svg>

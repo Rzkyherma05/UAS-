@@ -12,15 +12,26 @@ use Illuminate\Support\Facades\Validator;
 
 class PesananApiController extends Controller
 {
-    private function labelFromRow(object $row, string $fallback): string
-    {
-        foreach (['nama', 'name', 'nama_pengecer', 'nama_petani', 'nama_komoditas', 'kode'] as $col) {
-            if (isset($row->{$col}) && $row->{$col} !== '') {
-                return (string) $row->{$col};
-            }
+   
+private function labelFromRow(object $row, string $fallback): string
+{
+    foreach ([
+        'nama_toko',
+        'nama',
+        'name',
+        'nama_pengecer',
+        'nama_petani',
+        'nama_komoditas',
+        'kode'
+    ] as $col) {
+        if (isset($row->{$col}) && $row->{$col} !== '') {
+            return (string) $row->{$col};
         }
-        return $fallback;
     }
+
+    return $fallback;
+}
+
 
     private function mapMaster(string $table): array
     {

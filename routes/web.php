@@ -26,6 +26,13 @@ Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
 // Halaman dalam khusus Petugas
 Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/pesanan/tambah', [PesananController::class, 'create'])->name('pesanan.tambah');
+Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.daftar');
+Route::get('/pesanan/berjalan', [PesananController::class, 'berjalan'])->name('pesanan.berjalan');
+Route::get('/pesanan/selesai', [PesananController::class, 'selesai'])->name('pesanan.selesai');
+Route::get('/pesanan/dibatalkan', [PesananController::class, 'dibatalkan'])->name('pesanan.dibatalkan');
+Route::get('/pesanan/cari', [PesananController::class, 'cari'])->name('pesanan.cari');
+
+
 
     Route::get('/kendaraan', [KendaraanController::class, 'index'])->name('kendaraan.index');
     Route::get('/kendaraan/tersedia', [KendaraanController::class, 'tersedia'])->name('kendaraan.tersedia');
