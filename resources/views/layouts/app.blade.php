@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>SiPanen | @yield('title', 'Beranda')</title>
+<title>SiPanen | @if($__env->hasSection('title'))@yield('title')@else @yield('judul', 'Beranda')@endif</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;--w:min(262px,80vw)}
@@ -121,7 +121,11 @@ footer{justify-content:space-between;background:#354024;color:#E5D7C4;padding:22
     @if(session('success'))
       <div class="flash flash-success">{{ session('success') }}</div>
     @endif
-    @yield('content')
+    @if($__env->hasSection('content'))
+      @yield('content')
+    @else
+      @yield('isi')
+    @endif
   </main>
   @include('partials.footer')
 </section>
@@ -195,6 +199,7 @@ for (let i = 0; i < (mobile.matches ? 12 : 26); i++) {
 document.onkeydown = e => { if (e.key === 'Escape') { show(false); toggle.focus(); } };
 document.querySelector('section').onclick = () => { if (mobile.matches && !nav.inert) show(false); };
 </script>
+<script src="{{ asset('js/sipanen.js') }}"></script>
 @stack('scripts')
 </body>
 </html>
