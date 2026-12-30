@@ -35,3 +35,5 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
 });
 Route::view('/pengecer', 'master.pengecer');
+
+Route::view('/armada', 'armada.index')->name('armada.index');

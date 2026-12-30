@@ -24,6 +24,12 @@
         </a>
         <a class="nav-link {{ request()->routeIs('kendaraan.*') ? 'active' : '' }}" href="{{ route('kendaraan.index') }}">
           <svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6M5 13h14v6H5zM7 19v2m10-2v2M7 13v-2m10 2v-2"/></svg>
+          armada
+          <a class="nav-link {{ request()->routeIs('armada.*') ? 'active' : '' }}" href="{{ route('armada.index') }}">
+          <svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg>
+          Armada
+          </a>  
+
           Kendaraan
         </a>
         <a class="nav-link {{ request()->routeIs('kendaraan.tersedia') ? 'active' : '' }}" href="{{ route('kendaraan.tersedia') }}">
