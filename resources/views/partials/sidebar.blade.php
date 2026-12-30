@@ -22,6 +22,18 @@
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           Tambah Pesanan
         </a>
+        <a class="nav-link {{ request()->routeIs('kendaraan.*') ? 'active' : '' }}" href="{{ route('kendaraan.index') }}">
+          <svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6M5 13h14v6H5zM7 19v2m10-2v2M7 13v-2m10 2v-2"/></svg>
+          Kendaraan
+        </a>
+        <a class="nav-link {{ request()->routeIs('kendaraan.tersedia') ? 'active' : '' }}" href="{{ route('kendaraan.tersedia') }}">
+          <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
+          Ketersediaan Armada
+        </a>
+        <a class="nav-link {{ request()->routeIs('kurir.*') ? 'active' : '' }}" href="{{ route('kurir.index') }}">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Kurir
+        </a>
       @endif
     </div>
 

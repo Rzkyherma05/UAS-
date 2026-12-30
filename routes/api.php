@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthApiController;
+use App\Http\Controllers\Api\KendaraanApiController;
+use App\Http\Controllers\Api\KurirApiController;
 use App\Http\Controllers\Api\PesananApiController;
 use App\Http\Middleware\AuthSiPanen;
 
@@ -24,6 +26,10 @@ Route::middleware(['web'])->group(function () {
         Route::get('/ringkasan', [PesananApiController::class, 'ringkasan'])->name('api.ringkasan');
         Route::get('/pesanan', [PesananApiController::class, 'index'])->name('api.pesanan.index');
         Route::get('/master', [PesananApiController::class, 'master'])->name('api.master');
+
+        Route::get('/kendaraan', [KendaraanApiController::class, 'index'])->name('api.kendaraan.index');
+        Route::get('/kendaraan/tersedia', [KendaraanApiController::class, 'tersedia'])->name('api.kendaraan.tersedia');
+        Route::get('/kurir', [KurirApiController::class, 'index'])->name('api.kurir.index');
     });
 
     // Endpoint khusus Petugas (tambah & hapus pesanan)
@@ -32,5 +38,9 @@ Route::middleware(['web'])->group(function () {
         Route::delete('/pesanan/{id}', [PesananApiController::class, 'destroy'])
             ->whereNumber('id')
             ->name('api.pesanan.destroy');
+
+        Route::get('/kendaraan/pilihan', [KurirApiController::class, 'pilihanKendaraan'])->name('api.kendaraan.pilihan');
+        Route::post('/kendaraan', [KendaraanApiController::class, 'store'])->name('api.kendaraan.store');
+        Route::post('/kurir', [KurirApiController::class, 'store'])->name('api.kurir.store');
     });
 });

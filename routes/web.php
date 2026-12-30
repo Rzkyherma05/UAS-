@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KendaraanController;
+use App\Http\Controllers\KurirController;
 use App\Http\Controllers\PesananController;
 use App\Http\Middleware\AuthSiPanen;
 
@@ -19,4 +21,11 @@ Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
 // Halaman dalam khusus Petugas
 Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/pesanan/tambah', [PesananController::class, 'create'])->name('pesanan.tambah');
+
+    Route::get('/kendaraan', [KendaraanController::class, 'index'])->name('kendaraan.index');
+    Route::get('/kendaraan/tersedia', [KendaraanController::class, 'tersedia'])->name('kendaraan.tersedia');
+    Route::get('/kendaraan/tambah', [KendaraanController::class, 'create'])->name('kendaraan.tambah');
+
+    Route::get('/kurir', [KurirController::class, 'index'])->name('kurir.index');
+    Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
 });
