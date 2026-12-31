@@ -93,5 +93,6 @@ Route::get('/pesanan/cari', [PesananController::class, 'cari'])->name('pesanan.c
 
     Route::get('/kurir', [KurirController::class, 'index'])->name('kurir.index');
     Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
+    Route::view('/jadwal-pengiriman', 'jadwal.index')->name('jadwal.index');
 });
 Route::view('/pengecer', 'master.pengecer');
