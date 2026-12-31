@@ -276,7 +276,7 @@ $judulHalaman = match ($halaman) {
             <tbody>
                 @forelse ($stokPanenList as $stokPanen)
                 <tr>
-                    <td>{{ $stokPanen->tanggal_panen->format('d/m/Y') }}</td>
+                    <td>{{ \Carbon\Carbon::parse($stokPanen->tanggal_panen)->format('d/m/Y') }}</td>
                     <td>{{ $stokPanen->petani->nama }}</td>
                     <td>{{ $stokPanen->komoditas->nama }}</td>
                     <td>{{ $stokPanen->jumlah }}</td>
@@ -332,7 +332,7 @@ $judulHalaman = match ($halaman) {
             <div class="mb-3">
                 <label for="tanggal_panen" class="form-label">Tanggal panen</label>
                 <input id="tanggal_panen" name="tanggal_panen" type="date" class="form-control" required
-                    value="{{ old('tanggal_panen', $stokPanen->tanggal_panen?->format('Y-m-d')) }}">
+                    value="{{ old('tanggal_panen', $stokPanen->tanggal_panen ? \Carbon\Carbon::parse($stokPanen->tanggal_panen)->format('Y-m-d') : '') }}"
             </div>
             <button class="btn btn-success" type="submit">Simpan</button>
             <a class="btn btn-outline-secondary" href="{{ route('stok-panen.index') }}">Batal</a>
