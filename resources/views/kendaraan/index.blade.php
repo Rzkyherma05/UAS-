@@ -29,7 +29,7 @@
                             @if (!$tersedia)<th>Aksi</th>@endif
                         </tr>
                     </thead>
-                    <tbody><tr><td colspan="4" class="table-message">Memuat data...</td></tr></tbody>
+                    <tbody><tr><td colspan="5" class="table-message">Memuat data...</td></tr></tbody>
                 </table>
             </div>
         </div>

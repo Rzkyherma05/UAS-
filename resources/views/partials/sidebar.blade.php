@@ -20,7 +20,7 @@
     @if($roleUser === 'petugas')
       @include('partials.pesanan-menu')
     @endif
-    <a class="nav-link {{ request()->routeIs('master.petani') ? 'active' : '' }}" href="{{ route('master.petani') }}">
+    <a class="nav-link {{ request()->routeIs('petani.*') ? 'active' : '' }}" href="{{ route('petani.index') }}">
       <svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14C12 9 8 5 3 5c0 5 4 9 9 9z"/><path d="M12 11c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>
       Master Petani
     </a>
