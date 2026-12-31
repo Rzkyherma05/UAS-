@@ -31,6 +31,7 @@ Route::middleware(['web'])->group(function () {
         Route::get('/kendaraan', [KendaraanApiController::class, 'index'])->name('api.kendaraan.index');
         Route::get('/kendaraan/tersedia', [KendaraanApiController::class, 'tersedia'])->name('api.kendaraan.tersedia');
         Route::get('/kurir', [KurirApiController::class, 'index'])->name('api.kurir.index');
+        Route::get('/jadwal-pengiriman', [ArmadaApiController::class, 'jadwal'])->name('api.jadwal.index');
     });
 
     // Endpoint khusus Petugas (tambah & hapus pesanan)

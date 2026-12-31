@@ -39,6 +39,25 @@ class ArmadaApiController extends Controller
         return response()->json(['success' => true, 'message' => 'Armada dihapus.']);
     }
 
+        public function jadwal(): JsonResponse
+    {
+        $data = DB::table('jadwal_pengiriman')
+            ->join('kendaraan', 'kendaraan.id', '=', 'jadwal_pengiriman.kendaraan_id')
+            ->join('kurir', 'kurir.id', '=', 'jadwal_pengiriman.kurir_id')
+            ->select(
+                'jadwal_pengiriman.id',
+                'jadwal_pengiriman.pesanan_id',
+                'jadwal_pengiriman.tanggal',
+                'kendaraan.plat_nomor',
+                'kendaraan.jenis',
+                'kurir.nama as nama_kurir'
+            )
+            ->orderByDesc('jadwal_pengiriman.tanggal')
+            ->get();
+
+        return response()->json(['success' => true, 'data' => $data]);
+    }
+
     private function validasi(Request $request, ?int $id = null): array
     {
         $request->merge(['plat_nomor' => strtoupper(trim((string) $request->input('plat_nomor')))]);
