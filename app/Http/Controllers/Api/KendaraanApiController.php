@@ -74,4 +74,56 @@ class KendaraanApiController extends Controller
             'data' => ['id' => $kendaraan->id],
         ], 201);
     }
+    
+public function update(Request $request, int $id): JsonResponse
+    {
+        $kendaraan = Kendaraan::find($id);
+        if (!$kendaraan) {
+            return response()->json(['success' => false, 'message' => 'Kendaraan tidak ditemukan.'], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'plat_nomor' => 'required|string|max:255|unique:kendaraan,plat_nomor,' . $id,
+            'jenis' => 'required|string|max:255',
+            'kapasitas_kg' => 'required|integer|min:1',
+            'status' => 'required|in:tersedia,dipakai,perawatan',
+        ], [
+            'plat_nomor.required' => 'Plat nomor wajib diisi.',
+            'plat_nomor.unique' => 'Plat nomor sudah terdaftar.',
+            'jenis.required' => 'Jenis kendaraan wajib diisi.',
+            'kapasitas_kg.required' => 'Kapasitas kendaraan wajib diisi.',
+            'kapasitas_kg.integer' => 'Kapasitas harus berupa bilangan bulat.',
+            'status.in' => 'Status tidak valid.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Periksa kembali isian formulir Anda.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $kendaraan->update($validator->validated());
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Kendaraan berhasil diperbarui.',
+        ]);
+    }
+
+    public function destroy(int $id): JsonResponse
+    {
+        $kendaraan = Kendaraan::find($id);
+        if (!$kendaraan) {
+            return response()->json(['success' => false, 'message' => 'Kendaraan tidak ditemukan.'], 404);
+        }
+
+        $kendaraan->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Kendaraan berhasil dihapus.',
+        ]);
+    }
 }
