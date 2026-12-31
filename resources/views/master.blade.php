@@ -341,3 +341,246 @@ $judulHalaman = match ($halaman) {
 </div>
 @endif
 @endsection
+@push('styles')
+<style>
+  /* Override layout main agar rata kiri dan lebar seperti Daftar Kurir */
+  main {
+    align-items: stretch;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 36px 5% 48px;
+  }
+
+  /* Header judul */
+  main h1.h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: normal;
+    color: #354024;
+    margin: 0 0 6px;
+    letter-spacing: -0.5px;
+  }
+  main .text-secondary {
+    color: #4C3D19 !important;
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* Tab Navigasi (Petani, Komoditas, Lahan, Stok hasil panen) sejajar horizontal */
+  main .nav.nav-pills {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 22px;
+    padding: 0;
+    height: auto;
+    overflow: visible;
+  }
+  main .nav.nav-pills .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: #F6EFE2;
+    color: #354024;
+    border: 1px solid #35402422;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+  }
+  main .nav.nav-pills .nav-link:hover {
+    background: #E8DEC8;
+  }
+  main .nav.nav-pills .nav-link.active {
+    background: #8B4513;
+    color: #FFF9ED;
+    border-color: #8B4513;
+    font-weight: 600;
+  }
+
+  /* Card & Tabel tema krem seperti Daftar Kurir */
+  main .card {
+    background: #F6EFE2;
+    border: 1px solid #35402418;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px #3540240d;
+    overflow: hidden;
+    width: 100%;
+  }
+  main .card-body {
+    padding: 20px 24px;
+  }
+
+  /* Baris pencarian + tombol Tambah */
+  main .d-flex.flex-wrap.justify-content-between {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  main form[role="search"] {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  main .visually-hidden {
+    display: none;
+  }
+
+  /* Input & Select */
+  main .form-control,
+  main .form-select {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #35402433;
+    background: #FFFDF8;
+    color: #354024;
+    font: 14px system-ui;
+    min-width: 240px;
+  }
+  main .form-control:focus,
+  main .form-select:focus {
+    outline: none;
+    border-color: #354024;
+  }
+  main .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #354024;
+    margin-bottom: 6px;
+  }
+  main .mb-3 {
+    margin-bottom: 16px;
+  }
+
+  /* Tombol tema SiPanen */
+  main .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    font: 500 14px system-ui;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity .2s, background .2s;
+    white-space: nowrap;
+  }
+  main .btn:hover {
+    opacity: .9;
+  }
+  main .btn-success {
+    background: #354024;
+    color: #FFF9ED;
+  }
+  main .btn-outline-success {
+    background: transparent;
+    color: #354024;
+    border-color: #35402444;
+  }
+  main .btn-outline-success:hover {
+    background: #35402412;
+  }
+  main .btn-sm {
+    padding: 5px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  main .btn-outline-primary {
+    background: transparent;
+    color: #354024;
+    border-color: #35402444;
+  }
+  main .btn-outline-primary:hover {
+    background: #354024;
+    color: #FFF9ED;
+  }
+  main .btn-outline-danger {
+    background: transparent;
+    color: #8c2414;
+    border-color: #dfaaa0;
+  }
+  main .btn-outline-danger:hover {
+    background: #8c2414;
+    color: #FFF9ED;
+  }
+  main .btn-outline-secondary {
+    background: transparent;
+    color: #4C3D19;
+    border-color: #35402433;
+  }
+
+  /* Tabel */
+  main .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+  main table.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #354024;
+  }
+  main table.table thead th {
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 600;
+    color: #4C3D19;
+    border-bottom: 1px solid #35402422;
+  }
+  main table.table tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #35402412;
+    vertical-align: middle;
+  }
+  main table.table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  main table.table tbody tr:hover {
+    background: #35402408;
+  }
+  main .text-end {
+    text-align: right !important;
+  }
+  main .text-center {
+    text-align: center !important;
+  }
+  main .text-nowrap {
+    white-space: nowrap;
+  }
+  main .d-inline {
+    display: inline;
+  }
+  main .d-flex.justify-content-end {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+
+  /* Alert / Notifikasi */
+  main .alert {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  main .alert-success {
+    background: #e4edd8;
+    color: #283d19;
+    border: 1px solid #b6c99b;
+  }
+  main .alert-danger {
+    background: #f8dfd9;
+    color: #8c2414;
+    border: 1px solid #dfaaa0;
+  }
+</style>
+@endpush
