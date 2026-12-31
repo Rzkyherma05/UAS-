@@ -30,7 +30,7 @@
                 <span class="num">3</span><h2>Data Kurir</h2>
                 <p>Kelola data kurir yang bertugas mengantar panen.</p>
             </a>
-            <a class="card" href="#">
+            <a class="card" href="{{ route('jadwal.index') }}">
                 <span class="num">4</span><h2>Jadwal Pengiriman</h2>
                 <p>Atur jadwal dan penugasan pengiriman ke kurir.</p>
             </a>
