@@ -11,7 +11,6 @@
             </div>
             <div class="page-actions">
                 <a class="page-button page-button-secondary" href="{{ route('kendaraan.tersedia') }}">Lihat yang tersedia</a>
-                <a class="page-button" href="{{ route('kendaraan.tambah') }}">Tambah kendaraan</a>
             </div>
         </header>
 
