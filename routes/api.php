@@ -42,9 +42,11 @@ Route::middleware(['web'])->group(function () {
 
         Route::get('/kendaraan/pilihan', [KurirApiController::class, 'pilihanKendaraan'])->name('api.kendaraan.pilihan');
         Route::post('/kendaraan', [KendaraanApiController::class, 'store'])->name('api.kendaraan.store');
+        
         Route::post('/kurir', [KurirApiController::class, 'store'])->name('api.kurir.store');
-
-     Route::get('/armada', [ArmadaApiController::class, 'index'])->name('api.armada.index');
+        Route::put('/kendaraan/{id}', [KendaraanApiController::class, 'update'])->whereNumber('id')->name('api.kendaraan.update');
+        Route::delete('/kendaraan/{id}', [KendaraanApiController::class, 'destroy'])->whereNumber('id')->name('api.kendaraan.destroy');
+        Route::get('/armada', [ArmadaApiController::class, 'index'])->name('api.armada.index');
         Route::post('/armada', [ArmadaApiController::class, 'store']);
         Route::put('/armada/{id}', [ArmadaApiController::class, 'update'])->whereNumber('id');
         Route::delete('/armada/{id}', [ArmadaApiController::class, 'destroy'])->whereNumber('id');

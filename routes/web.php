@@ -22,7 +22,8 @@ Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
     Route::get('/beranda', [AuthController::class, 'beranda'])->name('beranda');
 
     // Sementara: tampilkan langsung view anggota lain tanpa mengubah kodingan mereka
-    Route::view('/armada', 'index')->name('armada.index');
+    Route::view('/armada', 'armada.index')->name('armada.index');    
+    
     Route::get('/master-petani', function () {
     return view('master', [
         'halaman' => 'petani',
@@ -94,5 +95,3 @@ Route::get('/pesanan/cari', [PesananController::class, 'cari'])->name('pesanan.c
     Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
 });
 Route::view('/pengecer', 'master.pengecer');
-
-Route::view('/armada', 'armada.index')->name('armada.index');
