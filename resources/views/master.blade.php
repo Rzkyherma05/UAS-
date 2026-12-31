@@ -52,9 +52,9 @@ $judulHalaman = match ($halaman) {
     <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
             <form method="GET" action="{{ route('petani.index') }}" class="d-flex gap-2" role="search">
-                <label class="visually-hidden" for="cari">Cari nama, desa, atau nomor HP</label>
+                <label class="visually-hidden" for="cari">Cari ID, nama, desa, atau nomor HP</label>
                 <input id="cari" name="cari" type="search" class="form-control"
-                    placeholder="Cari nama, desa, atau nomor HP" value="{{ $cari }}">
+                    placeholder="Cari ID, nama, desa, atau nomor HP" value="{{ $cari }}">
                 <button class="btn btn-outline-success" type="submit"><i class="bi bi-search me-1"></i>Cari</button>
             </form>
             <a class="btn btn-success" href="{{ route('petani.create') }}">
@@ -66,6 +66,7 @@ $judulHalaman = match ($halaman) {
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
+                        <th>ID</th>
                         <th>Nama</th>
                         <th>Desa</th>
                         <th>No. HP</th>
@@ -75,6 +76,7 @@ $judulHalaman = match ($halaman) {
                 <tbody>
                     @forelse ($petaniList as $petani)
                     <tr>
+                        <td>{{ $petani->id }}</td>
                         <td>{{ $petani->nama }}</td>
                         <td>{{ $petani->desa }}</td>
                         <td>{{ $petani->no_hp }}</td>
@@ -90,7 +92,7 @@ $judulHalaman = match ($halaman) {
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="text-center text-secondary py-4">Belum ada data petani.</td>
+                        <td colspan="5" class="text-center text-secondary py-4">Belum ada data petani.</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -158,7 +160,7 @@ $judulHalaman = match ($halaman) {
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="4" class="text-center text-secondary py-4">Belum ada data komoditas.</td>
+                    <td colspan="5" class="text-center text-secondary py-4">Belum ada data komoditas.</td>
                 </tr>
                 @endforelse
             </tbody>
@@ -215,7 +217,7 @@ $judulHalaman = match ($halaman) {
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="4" class="text-center text-secondary py-4">Belum ada data lahan.</td>
+                    <td colspan="5" class="text-center text-secondary py-4">Belum ada data lahan.</td>
                 </tr>
                 @endforelse
             </tbody>
