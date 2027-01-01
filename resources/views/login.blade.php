@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>SiPanen | Masuk</title>
+<link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;overflow-x:hidden}
