@@ -32,6 +32,12 @@
       <svg viewBox="0 0 24 24"><path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
       Armada & Logistik
     </a>
+    @if($roleUser === 'petugas')
+    <a class="nav-link {{ request()->routeIs('pengiriman.*') ? 'active' : '' }}" href="{{ route('pengiriman.catat') }}">
+    <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    Pengiriman
+    </a>
+      @endif
     </div>
 
     <button type="button" class="btn-logout" id="btn-logout" onclick="prosesLogout()">

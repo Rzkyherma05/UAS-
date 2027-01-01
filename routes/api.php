@@ -51,5 +51,7 @@ Route::middleware(['web'])->group(function () {
         Route::post('/armada', [ArmadaApiController::class, 'store']);
         Route::put('/armada/{id}', [ArmadaApiController::class, 'update'])->whereNumber('id');
         Route::delete('/armada/{id}', [ArmadaApiController::class, 'destroy'])->whereNumber('id');
+        Route::get('/pengiriman/form', [\App\Http\Controllers\Api\PengirimanApiController::class, 'form']);
+        Route::post('/pengiriman', [\App\Http\Controllers\Api\PengirimanApiController::class, 'store']);
+       
         });
-});

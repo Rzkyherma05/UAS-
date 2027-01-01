@@ -249,5 +249,6 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/kurir', [KurirController::class, 'index'])->name('kurir.index');
     Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
     Route::view('/jadwal-pengiriman', 'jadwal.index')->name('jadwal.index');
+    Route::view('/pengiriman/catat', 'pengiriman.catat')->name('pengiriman.catat');
 });
 Route::view('/pengecer', 'master.pengecer');
