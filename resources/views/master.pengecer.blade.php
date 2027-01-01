@@ -200,3 +200,40 @@ function esc(v) {
 loadData();
 </script>
 @endsection
+
+<style>
+  /* 1. Kartu & bentuk input/tombol */
+  .halaman-pengecer {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 20px 24px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+  .halaman-pengecer input,
+  .halaman-pengecer select,
+  .halaman-pengecer button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* 2. Sejajarkan form, tab, filter & area tabel/riwayat */
+  .halaman-pengecer form,
+  .halaman-pengecer .tab-menu,
+  .halaman-pengecer .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .halaman-pengecer table,
+  .halaman-pengecer .riwayat-box {
+    width: 100%;
+    margin-top: 14px;
+    border-collapse: collapse;
+  }
+</style>
