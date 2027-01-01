@@ -55,3 +55,5 @@ Route::middleware(['web'])->group(function () {
         Route::post('/pengiriman', [\App\Http\Controllers\Api\PengirimanApiController::class, 'store']);
        
         });
+
+ }); 
