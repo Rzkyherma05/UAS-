@@ -6,6 +6,7 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\KurirController;
 use App\Http\Controllers\PengecerController;
+use Illuminate\Support\Facades\DB;
 use App\Http\Middleware\AuthSiPanen;
 use App\Models\Petani;
 use App\Models\Komoditas;
@@ -262,6 +263,22 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/kurir', [KurirController::class, 'index'])->name('kurir.index');
     Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
     Route::view('/jadwal-pengiriman', 'jadwal.index')->name('jadwal.index');
+    Route::get('/armada/riwayat', function () {
+    $riwayat = DB::table('jadwal_pengiriman')
+        ->join('kendaraan', 'kendaraan.id', '=', 'jadwal_pengiriman.kendaraan_id')
+        ->join('kurir', 'kurir.id', '=', 'jadwal_pengiriman.kurir_id')
+        ->select(
+            'jadwal_pengiriman.id',
+            'jadwal_pengiriman.pesanan_id',
+            'jadwal_pengiriman.tanggal',
+            'kendaraan.plat_nomor',
+            'kendaraan.jenis',
+            'kurir.nama as nama_kurir'
+        )
+        ->orderByDesc('jadwal_pengiriman.tanggal')
+        ->get();
+    return view('armada.riwayat', compact('riwayat'));
+})->name('riwayat.index');
     Route::view('/pengiriman/catat', 'pengiriman.catat')->name('pengiriman.catat');
 
 Route::get('/pengecer', fn () => view()->file(resource_path('views/master.pengecer.blade.php')));
