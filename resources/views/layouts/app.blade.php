@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>SiPanen | @if($__env->hasSection('title'))@yield('title')@else @yield('judul', 'Beranda')@endif</title>
+<link rel="preload" as="image" href="/images/sawah.jpg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#D3C6A8;color:#354024;font:16px system-ui;--w:min(262px,80vw)}
@@ -104,6 +105,44 @@ footer{justify-content:space-between;background:#354024;color:#E5D7C4;padding:22
  55%{transform:rotate(-1deg)}
  70%{transform:rotate(4deg)}
 }
+body::before {
+    content: "";
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: 80vh;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/images/sawah.jpg') center bottom / cover no-repeat;
+    opacity: .55;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    mask-image: linear-gradient(to bottom, transparent, #000 60%);
+}
+
+@view-transition { navigation: auto; }
+
+/* Bagian ini dianggap tetap di tempat */
+aside { view-transition-name: sidebar; }
+.topbar { view-transition-name: topbar; }
+footer { view-transition-name: kaki; }
+/* Hanya isi halaman yang bergerak */
+main { view-transition-name: isi; }
+
+::view-transition-old(isi) {
+    animation: isi-keluar .18s ease-in both;
+}
+::view-transition-new(isi) {
+    animation: isi-masuk .4s cubic-bezier(.2,.7,.2,1) .12s both;
+}
+@keyframes isi-keluar {
+    to { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes isi-masuk {
+    from { opacity: 0; transform: translateY(24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+}
 </style>
 @stack('styles')
 </head>
@@ -201,5 +240,35 @@ document.querySelector('section').onclick = () => { if (mobile.matches && !nav.i
 </script>
 <script src="{{ asset('js/sipanen.js') }}"></script>
 @stack('scripts')
+<script type="speculationrules">
+{ "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+</script>
+
+<div id="garis-muat" aria-hidden="true"></div>
+<style>
+#garis-muat{position:fixed;top:0;left:0;height:3px;width:0;background:#8B4513;z-index:10;opacity:0}
+#garis-muat.jalan{width:90%;opacity:1;transition:width 2s cubic-bezier(.1,.7,.2,1)}
+main{transition:opacity .2s}
+main.pergi{opacity:.5}
+</style>
+<script>
+(function () {
+    const garis = document.getElementById('garis-muat');
+    const isi = document.querySelector('main');
+
+    document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (a.target === '_blank' || a.origin !== location.origin || a.hash) return;
+        garis.classList.add('jalan');
+        isi.classList.add('pergi');
+    });
+
+    window.addEventListener('pageshow', () => {
+        garis.classList.remove('jalan');
+        isi.classList.remove('pergi');
+    });
+})();
+</script>
 </body>
 </html>
