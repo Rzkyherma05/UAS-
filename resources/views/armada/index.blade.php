@@ -38,7 +38,7 @@
                 <span class="num">5</span><h2>Ketersediaan Armada</h2>
                 <p>Kendaraan yang tersedia dan siap dipakai.</p>
             </a>
-            <a class="card" href="#">
+            <a class="card" href="{{ route('riwayat.index') }}">
                 <span class="num">6</span><h2>Riwayat Pemakaian</h2>
                 <p>Catatan pemakaian kendaraan untuk pengiriman.</p>
             </a>
