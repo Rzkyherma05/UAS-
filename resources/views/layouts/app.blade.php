@@ -143,6 +143,32 @@ main { view-transition-name: isi; }
 @media (prefers-reduced-motion: reduce) {
     @view-transition { navigation: none; }
 }
+/* Sub menu Pesanan terbuka dan tertutup seperti bergulir */
+:root { interpolate-size: allow-keywords; }
+
+aside details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height .45s cubic-bezier(.2,.7,.2,1), content-visibility .45s allow-discrete;
+}
+aside details[open]::details-content { height: auto; }
+
+/* Tiap menu muncul bergiliran */
+aside details[open] > a { animation: gulir .35s ease-out both; }
+aside details[open] > a:nth-of-type(2) { animation-delay: .05s; }
+aside details[open] > a:nth-of-type(3) { animation-delay: .1s; }
+aside details[open] > a:nth-of-type(4) { animation-delay: .15s; }
+aside details[open] > a:nth-of-type(5) { animation-delay: .2s; }
+aside details[open] > a:nth-of-type(6) { animation-delay: .25s; }
+
+@keyframes gulir {
+    from { opacity: 0; transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    aside details::details-content { transition: none; }
+    aside details[open] > a { animation: none; }
+}
 </style>
 @stack('styles')
 </head>
@@ -251,24 +277,5 @@ document.querySelector('section').onclick = () => { if (mobile.matches && !nav.i
 main{transition:opacity .2s}
 main.pergi{opacity:.5}
 </style>
-<script>
-(function () {
-    const garis = document.getElementById('garis-muat');
-    const isi = document.querySelector('main');
-
-    document.addEventListener('click', (e) => {
-        const a = e.target.closest('a[href]');
-        if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
-        if (a.target === '_blank' || a.origin !== location.origin || a.hash) return;
-        garis.classList.add('jalan');
-        isi.classList.add('pergi');
-    });
-
-    window.addEventListener('pageshow', () => {
-        garis.classList.remove('jalan');
-        isi.classList.remove('pergi');
-    });
-})();
-</script>
 </body>
 </html>
