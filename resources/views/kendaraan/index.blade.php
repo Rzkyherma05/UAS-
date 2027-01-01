@@ -4,20 +4,28 @@
 
 @section('isi')
     <div class="page-frame">
-        <header class="page-heading">
-            <div>
-                <h1>{{ $tersedia ? 'Ketersediaan Armada' : 'Daftar Kendaraan' }}</h1>
-                <p>{{ $tersedia ? 'Kendaraan dengan status tersedia.' : 'Data kendaraan armada pengiriman.' }}</p>
-            </div>
-            <div class="page-actions">
-                <a class="page-button page-button-secondary" href="{{ route('kendaraan.tersedia') }}">Lihat yang tersedia</a>
-            </div>
-        </header>
+        <nav class="tabs">
+            <a class="tab {{ !$tersedia ? 'active' : '' }}" href="{{ route('kendaraan.index') }}">Daftar Kendaraan</a>
+            <a class="tab" href="{{ route('kendaraan.tambah') }}">Tambah Kendaraan</a>
+            <a class="tab" href="{{ route('kurir.index') }}">Data Kurir</a>
+            <a class="tab" href="{{ route('jadwal.index') }}">Jadwal Pengiriman</a>
+            <a class="tab {{ $tersedia ? 'active' : '' }}" href="{{ route('kendaraan.tersedia') }}">Ketersediaan Armada</a>
+            <a class="tab" href="{{ route('riwayat.index') }}">Riwayat Pemakaian</a>
+        </nav>
 
-                <div id="kendaraan-list" data-endpoint="{{ $tersedia ? 'kendaraan/tersedia' : 'kendaraan' }}" data-aksi="{{ $tersedia ? '0' : '1' }}">
-            @if (!$tersedia)
-                <input id="cari-kendaraan" type="search" placeholder="Cari plat nomor atau jenis..." style="width:100%;padding:11px 14px;margin-bottom:14px;border:1px solid #35402440;border-radius:9px;background:#FFF9ED;font-size:14px">
-            @endif
+        <span class="label">&#9679; ARMADA &amp; LOGISTIK</span>
+
+        <div id="kendaraan-list" data-endpoint="{{ $tersedia ? 'kendaraan/tersedia' : 'kendaraan' }}" data-aksi="{{ $tersedia ? '0' : '1' }}">
+            <header class="page-heading">
+                <div>
+                    <h1>{{ $tersedia ? 'Ketersediaan Armada' : 'Daftar Kendaraan' }}</h1>
+                    <p>{{ $tersedia ? 'Kendaraan dengan status tersedia.' : 'Data kendaraan armada pengiriman.' }}</p>
+                </div>
+                @if (!$tersedia)
+                    <input id="cari-kendaraan" type="search" placeholder="Cari plat nomor atau jenis...">
+                @endif
+            </header>
+
             <div class="table-wrap">
                 <table>
                     <thead>
@@ -38,23 +46,24 @@
 
 @push('styles')
 <style>
-.page-frame{width:min(100%,980px);text-align:left}
-.page-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
-.page-heading h1{font-size:clamp(28px,4vw,40px);margin:0 0 5px}
-.page-heading p{color:#4C3D19}
-.page-actions{display:flex;gap:8px;flex-wrap:wrap}
-.page-button{display:inline-block;padding:10px 14px;border:1px solid #354024;border-radius:9px;background:#354024;color:#FFF9ED;text-decoration:none;font-size:14px}
-.page-button:hover{background:#465530}
-.page-button-secondary{background:#F6EFE2;color:#354024}
-.table-wrap{overflow:auto;border:1px solid #35402426;border-radius:14px;background:#F6EFE2}
+.page-frame{width:100%;text-align:left}
+.tabs{display:flex!important;flex-direction:row!important;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs .tab{display:inline-flex!important;width:auto!important;flex:0 0 auto!important;padding:10px 20px;border-radius:10px;border:1px solid #35402440;background:#FFF9ED;color:#354024;text-decoration:none;font-size:14px;font-weight:600}
+.tabs .tab.active{background:#A34E14;color:#FFF9ED;border-color:#A34E14}
+.label{display:inline-block;background:#354024;color:#FFF9ED;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:1px;font-weight:600;margin-bottom:14px}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.page-heading h1{font-size:clamp(30px,4vw,44px);margin:0 0 5px;color:#354024}
+.page-heading p{color:#4C3D19;margin:0}
+#cari-kendaraan{width:min(100%,340px);padding:11px 14px;border:1px solid #35402440;border-radius:9px;background:#FFF9ED;font-size:14px}
+.table-wrap{overflow:auto;border:1px solid #35402426;border-radius:14px;background:rgba(246,239,226,.96)}
 table{width:100%;border-collapse:collapse;text-align:left}
-th,td{padding:12px 15px;border-bottom:1px solid #3540241c}
+th,td{padding:13px 16px;border-bottom:1px solid #3540241c}
 th{font-size:13px;color:#4C3D19}
 td{font-size:14px}
 tbody tr:last-child td{border-bottom:0}
 .table-message{text-align:center;color:#4C3D19;padding:24px}
-.status-badge{display:inline-block;padding:4px 9px;border-radius:999px;background:#e4edd8;color:#283d19;text-transform:capitalize}
-@media(max-width:600px){th,td{padding:10px;font-size:13px}.page-button{font-size:13px}}
+.status-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#e4edd8;color:#283d19;text-transform:capitalize}
+@media(max-width:600px){th,td{padding:10px;font-size:13px}}
 </style>
 @endpush
 

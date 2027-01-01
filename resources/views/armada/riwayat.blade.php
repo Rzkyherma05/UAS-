@@ -4,12 +4,19 @@
 
 @section('isi')
     <div class="page-frame">
+        <nav class="tabs">
+            <a class="tab" href="{{ route('kendaraan.index') }}">Daftar Kendaraan</a>
+            <a class="tab" href="{{ route('kendaraan.tambah') }}">Tambah Kendaraan</a>
+            <a class="tab" href="{{ route('kurir.index') }}">Data Kurir</a>
+            <a class="tab" href="{{ route('jadwal.index') }}">Jadwal Pengiriman</a>
+            <a class="tab" href="{{ route('kendaraan.tersedia') }}">Ketersediaan Armada</a>
+            <a class="tab active" href="{{ route('riwayat.index') }}">Riwayat Pemakaian</a>
+        </nav>
+
+        <span class="label">&#9679; ARMADA &amp; LOGISTIK</span>
         <header class="page-heading">
-            <div>
-                <h1>Riwayat Pemakaian</h1>
-                <p>Catatan pemakaian kendaraan untuk pengiriman hasil panen.</p>
-            </div>
-            <a class="btn-kembali" href="{{ route('armada.index') }}">Kembali</a>
+            <h1>Riwayat Pemakaian</h1>
+            <p>Catatan pemakaian kendaraan untuk pengiriman hasil panen.</p>
         </header>
 
         <div class="tabel-wrap">
@@ -45,16 +52,18 @@
 
 @push('styles')
 <style>
-.page-frame{width:min(100%,980px);text-align:left}
-.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}
-.page-heading h1{font-size:clamp(28px,4vw,40px);margin:0 0 5px}
+.page-frame{width:100%;text-align:left}
+.tabs{display:flex!important;flex-direction:row!important;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.tabs .tab{display:inline-flex!important;width:auto!important;flex:0 0 auto!important;padding:10px 20px;border-radius:10px;border:1px solid #35402440;background:#FFF9ED;color:#354024;text-decoration:none;font-size:14px;font-weight:600}
+.tabs .tab.active{background:#A34E14;color:#FFF9ED;border-color:#A34E14}
+.label{display:inline-block;background:#354024;color:#FFF9ED;padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:1px;font-weight:600;margin-bottom:14px}
+.page-heading{margin-bottom:18px}
+.page-heading h1{font-size:clamp(30px,4vw,44px);margin:0 0 5px;color:#354024}
 .page-heading p{color:#4C3D19;margin:0}
-.btn-kembali{border:1px solid #354024;border-radius:10px;padding:9px 16px;color:#354024;text-decoration:none;font-size:14px;background:#FFF9ED;white-space:nowrap}
-.btn-kembali:hover{background:#F6EFE2}
-.tabel-wrap{border:1px solid #35402426;border-radius:14px;background:#FFF9ED;overflow-x:auto}
+.tabel-wrap{border:1px solid #35402426;border-radius:14px;background:rgba(246,239,226,.96);overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;padding:13px 16px;background:#F6EFE2;color:#354024;border-bottom:1px solid #35402426}
-td{padding:13px 16px;color:#4C3D19;border-bottom:1px solid #35402414}
+th{text-align:left;padding:13px 16px;color:#4C3D19;border-bottom:1px solid #3540241c}
+td{padding:13px 16px;color:#354024;border-bottom:1px solid #35402414}
 tbody tr:last-child td{border-bottom:none}
 .kosong{text-align:center;padding:28px 16px}
 </style>
