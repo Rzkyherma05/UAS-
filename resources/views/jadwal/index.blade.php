@@ -9,6 +9,7 @@
                 <h1>Jadwal Pengiriman</h1>
                 <p>Jadwal kendaraan dan kurir untuk setiap pesanan.</p>
             </div>
+            <a href="{{ route('jadwal.tambah') }}" style="border:0;border-radius:10px;padding:11px 18px;background:#354024;color:#FFF9ED;text-decoration:none;font-size:14px">+ Tambah Jadwal</a>
         </header>
 
         <div id="jadwal-list">
