@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Armada')
+@section('title', 'Pengiriman')
 
 @push('styles')
 <style>
