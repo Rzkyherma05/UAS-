@@ -15,5 +15,9 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Petugas Gudang', 'email' => 'petugas@sipanen.test',  'password' => Hash::make('password'), 'role' => 'petugas',  'created_at' => $now, 'updated_at' => $now],
             ['name' => 'Pimpinan Dinas', 'email' => 'pimpinan@sipanen.test', 'password' => Hash::make('password'), 'role' => 'pimpinan', 'created_at' => $now, 'updated_at' => $now],
         ]);
+
+        $this->call([
+            MasterPetaniSeeder::class,
+        ]);
     }
 }

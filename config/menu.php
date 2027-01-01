@@ -17,6 +17,11 @@ return [
         'pola'  => ['pesanan', 'pesanan/*'],
         'sub'   => [
             ['nama' => 'Buat pesanan', 'url' => '/pesanan/tambah'],
+        
+        'judul' => 'Distribusi', 'ikon' => 'bi-truck', 'anggota' => 5,
+        'peran' => ['petugas'],
+        'pola'  => ['armada', 'armada/*'],
+        'sub'   => [['nama' => 'Data armada', 'url' => '/armada']],
         ],
     ],
 ];

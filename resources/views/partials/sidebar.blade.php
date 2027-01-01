@@ -16,37 +16,28 @@
       <a class="nav-link {{ request()->routeIs('beranda') ? 'active' : '' }}" href="{{ route('beranda') }}">
         <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
         Beranda
-      </a>
-      @if($roleUser === 'petugas')
-        <a class="nav-link {{ request()->routeIs('pesanan.*') ? 'active' : '' }}" href="{{ route('pesanan.tambah') }}">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          Tambah Pesanan
-        </a>
-        <a class="nav-link {{ request()->routeIs('kendaraan.*') ? 'active' : '' }}" href="{{ route('kendaraan.index') }}">
-          <svg viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6M5 13h14v6H5zM7 19v2m10-2v2M7 13v-2m10 2v-2"/></svg>
-          Kendaraan
-        </a>
-        <a class="nav-link {{ request()->routeIs('kendaraan.tersedia') ? 'active' : '' }}" href="{{ route('kendaraan.tersedia') }}">
-          <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
-          Ketersediaan Armada
-        </a>
-        <a class="nav-link {{ request()->routeIs('kurir.*') ? 'active' : '' }}" href="{{ route('kurir.index') }}">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-          Kurir
-        </a>
+    </a>
+    @if($roleUser === 'petugas')
+      @include('partials.pesanan-menu')
+    @endif
+    <a class="nav-link {{ request()->routeIs('petani.*') ? 'active' : '' }}" href="{{ route('petani.index') }}">
+      <svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14C12 9 8 5 3 5c0 5 4 9 9 9z"/><path d="M12 11c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>
+      Master Petani
+    </a>
+    <a class="nav-link {{ request()->routeIs('master.pengecer') ? 'active' : '' }}" href="{{ route('master.pengecer') }}">
+      <svg viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+      Master Pengecer
+    </a>
+    <a class="nav-link {{ request()->routeIs('armada.*', 'kendaraan.*', 'kurir.*') ? 'active' : '' }}" href="{{ route('armada.index') }}">
+      <svg viewBox="0 0 24 24"><path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      Armada & Logistik
+    </a>
+    @if($roleUser === 'petugas')
+    <a class="nav-link {{ request()->routeIs('pengiriman.*') ? 'active' : '' }}" href="{{ route('pengiriman.catat') }}">
+    <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    Pengiriman
+    </a>
       @endif
-      <a class="nav-link {{ request()->routeIs('armada.*') ? 'active' : '' }}" href="{{ route('armada.index') }}">
-        <svg viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg>
-        Armada
-      </a>
-      <a class="nav-link {{ request()->routeIs('master.petani') ? 'active' : '' }}" href="{{ route('master.petani') }}">
-        <svg viewBox="0 0 24 24"><path d="M12 21v-7C5 14 3 10 3 6q9 0 9 8C12 6 16 3 22 3q0 11-10 11"/></svg>
-        Master Petani
-      </a>
-      <a class="nav-link {{ request()->routeIs('master.pengecer') ? 'active' : '' }}" href="{{ route('master.pengecer') }}">
-        <svg viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M5 9v10h14V9M9 19v-6h6v6"/></svg>
-        Master Pengecer
-      </a>
     </div>
 
     <button type="button" class="btn-logout" id="btn-logout" onclick="prosesLogout()">
