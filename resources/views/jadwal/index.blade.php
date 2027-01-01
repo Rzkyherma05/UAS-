@@ -70,6 +70,7 @@ tbody tr:last-child td{border-bottom:0}
                 <td>${esc(row.plat_nomor)}</td>
                 <td>${esc(row.jenis)}</td>
                 <td>${esc(row.nama_kurir)}</td>
+                <td>${row.status === 'selesai' ? '<span class="badge bg-success">Selesai</span>' : '<span class="badge bg-warning text-dark">Belum</span> <button class="btn btn-sm btn-success" onclick="tandaiSelesai(' + row.id + ')">Selesai</button>'}</td>
             </tr>`).join('')
             : `<tr><td colspan="6" class="table-message">Belum ada jadwal pengiriman.</td></tr>`;
     }
