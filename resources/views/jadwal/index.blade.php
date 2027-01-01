@@ -23,9 +23,10 @@
                             <th>Plat nomor</th>
                             <th>Jenis</th>
                             <th>Kurir</th>
+                            <th>Status</th>
                         </tr>
                     </thead>
-                    <tbody><tr><td colspan="5" class="table-message">Memuat data...</td></tr></tbody>
+                    <tbody><tr><td colspan="6" class="table-message">Memuat data...</td></tr></tbody>
                 </table>
             </div>
         </div>
@@ -70,7 +71,7 @@ tbody tr:last-child td{border-bottom:0}
                 <td>${esc(row.jenis)}</td>
                 <td>${esc(row.nama_kurir)}</td>
             </tr>`).join('')
-            : `<tr><td colspan="5" class="table-message">Belum ada jadwal pengiriman.</td></tr>`;
+            : `<tr><td colspan="6" class="table-message">Belum ada jadwal pengiriman.</td></tr>`;
     }
 
     cari.addEventListener('input', render);
@@ -78,7 +79,7 @@ tbody tr:last-child td{border-bottom:0}
     axios.get('/api/jadwal-pengiriman')
         .then(({ data }) => { semua = data.data || []; render(); })
         .catch((error) => {
-            tbody.innerHTML = `<tr><td colspan="5" class="table-message">Data jadwal gagal dimuat.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" class="table-message">Data jadwal gagal dimuat.</td></tr>`;
             SiPanen.notif(SiPanen.galat(error), 'danger');
         });
 })();
