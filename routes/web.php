@@ -280,7 +280,11 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     ]);
     DB::table('jadwal_pengiriman')->insert($data + ['created_at' => now(), 'updated_at' => now()]);
     return redirect()->route('jadwal.index');
-})->name('jadwal.simpan');
+})->name('jadwal.simpan'); 
+    Route::post('/jadwal-pengiriman/{id}/selesai', function ($id) {
+    DB::table('jadwal_pengiriman')->where('id', $id)->update(['status' => 'selesai', 'updated_at' => now()]);
+    return response()->json(['success' => true]);
+})->name('jadwal.selesai');
     Route::get('/armada/riwayat', function () {
     $riwayat = DB::table('jadwal_pengiriman')
         ->join('kendaraan', 'kendaraan.id', '=', 'jadwal_pengiriman.kendaraan_id')
@@ -293,6 +297,7 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
             'kendaraan.jenis',
             'kurir.nama as nama_kurir'
         )
+        ->where('jadwal_pengiriman.status', 'selesai')
         ->orderByDesc('jadwal_pengiriman.tanggal')
         ->get();
     return view('armada.riwayat', compact('riwayat'));
