@@ -186,6 +186,7 @@ aside details[open] > a:nth-of-type(6) { animation-delay: .25s; }
     @if(session('success'))
       <div class="flash flash-success">{{ session('success') }}</div>
     @endif
+    @includeWhen(request()->routeIs('pesanan.*'), 'partials.pesanan-tabs')
     @if($__env->hasSection('content'))
       @yield('content')
     @else
