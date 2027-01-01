@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\KendaraanController;
 use App\Http\Controllers\KurirController;
+use App\Http\Controllers\PengecerController;
 use Illuminate\Support\Facades\DB;
 use App\Http\Middleware\AuthSiPanen;
 use App\Models\Petani;
@@ -229,18 +230,22 @@ Route::middleware(AuthSiPanen::class . ':petugas,pimpinan')->group(function () {
             ->route('stok-panen.index')
             ->with('status', 'Stok panen dihapus.');
     })->name('stok-panen.destroy');
-    Route::get('/master-pengecer', fn() => view()->file(resource_path('views/master.pengecer.php')))->name('master.pengecer');
+    // Master Pengecer (halaman + endpoint data/ringkasan/CRUD)
+    Route::get('/master-pengecer', fn () => view()->file(resource_path('views/master.pengecer.blade.php')))->name('master.pengecer');
+    Route::get('/pengecer/data', [PengecerController::class, 'data'])->name('pengecer.data');
+    Route::get('/pengecer/ringkasan', [PengecerController::class, 'ringkasan'])->name('pengecer.ringkasan');
+    Route::post('/pengecer', [PengecerController::class, 'store'])->name('pengecer.store');
+    Route::get('/pengecer/{pengecer}', [PengecerController::class, 'show'])->whereNumber('pengecer')->name('pengecer.show');
+    Route::put('/pengecer/{pengecer}', [PengecerController::class, 'update'])->whereNumber('pengecer')->name('pengecer.update');
+    Route::delete('/pengecer/{pengecer}', [PengecerController::class, 'destroy'])->whereNumber('pengecer')->name('pengecer.destroy');
+    Route::get('/pengecer/{pengecer}/riwayat', [PengecerController::class, 'riwayat'])->whereNumber('pengecer')->name('pengecer.riwayat');
 
 });
 
 // Halaman dalam khusus Petugas
 Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
-
-    Route::get('/pesanan/tambah', [PesananController::class, 'create'])->name('pesanan.tambah');  
-    Route::get('/master-pengecer', function () {
-        return view('master.pengecer');
-    })->name('master.pengecer');
-    });
+    Route::get('/pesanan/tambah', [PesananController::class, 'create'])->name('pesanan.tambah');
+});
 
     Route::get('/pesanan/tambah', [PesananController::class, 'create'])->name('pesanan.tambah');
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.daftar');
@@ -276,4 +281,4 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
 })->name('riwayat.index');
     Route::view('/pengiriman/catat', 'pengiriman.catat')->name('pengiriman.catat');
 
-Route::view('/pengecer', 'master.pengecer');
+Route::get('/pengecer', fn () => view()->file(resource_path('views/master.pengecer.blade.php')));
