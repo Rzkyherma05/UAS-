@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\KendaraanController;
+use App\Http\Controllers\KurirController;
 use App\Http\Middleware\AuthSiPanen;
 use App\Models\Petani;
 use App\Models\Komoditas;
