@@ -48,6 +48,7 @@ class ArmadaApiController extends Controller
                 'jadwal_pengiriman.id',
                 'jadwal_pengiriman.pesanan_id',
                 'jadwal_pengiriman.tanggal',
+                'jadwal_pengiriman.status',
                 'kendaraan.plat_nomor',
                 'kendaraan.jenis',
                 'kurir.nama as nama_kurir'
