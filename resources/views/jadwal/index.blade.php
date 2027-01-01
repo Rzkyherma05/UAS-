@@ -74,6 +74,11 @@ tbody tr:last-child td{border-bottom:0}
             </tr>`).join('')
             : `<tr><td colspan="6" class="table-message">Belum ada jadwal pengiriman.</td></tr>`;
     }
+    window.tandaiSelesai = (id) => {
+    axios.post('/jadwal-pengiriman/' + id + '/selesai')
+        .then(() => location.reload())
+        .catch((error) => SiPanen.notif(SiPanen.galat(error), 'danger'));
+};
 
     cari.addEventListener('input', render);
 
