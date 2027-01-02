@@ -199,7 +199,6 @@ function esc(v) {
 
 loadData();
 </script>
-@endsection
 
 <style>
   /* 1. Kartu & bentuk input/tombol */
@@ -237,3 +236,4 @@ loadData();
     border-collapse: collapse;
   }
 </style>
+@endsection
