@@ -263,6 +263,28 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
     Route::get('/kurir', [KurirController::class, 'index'])->name('kurir.index');
     Route::get('/kurir/tambah', [KurirController::class, 'create'])->name('kurir.tambah');
     Route::view('/jadwal-pengiriman', 'jadwal.index')->name('jadwal.index');
+    Route::get('/jadwal-pengiriman/tambah', function () {
+    return view('jadwal.tambah', [
+        'pesanan' => DB::table('pesanan')->whereNotIn('status', ['selesai', 'batal'])->orderByDesc('id')->get(),
+        'kendaraan' => DB::table('kendaraan')->where('status', 'tersedia')->orderBy('plat_nomor')->get(),
+        'kurir' => DB::table('kurir')->orderBy('nama')->get(),
+    ]);
+})->name('jadwal.tambah');
+
+    Route::post('/jadwal-pengiriman', function (Request $r) {
+    $data = $r->validate([
+        'pesanan_id' => 'required|exists:pesanan,id',
+        'kendaraan_id' => 'required|exists:kendaraan,id',
+        'kurir_id' => 'required|exists:kurir,id',
+        'tanggal' => 'required|date',
+    ]);
+    DB::table('jadwal_pengiriman')->insert($data + ['created_at' => now(), 'updated_at' => now()]);
+    return redirect()->route('jadwal.index');
+})->name('jadwal.simpan'); 
+    Route::post('/jadwal-pengiriman/{id}/selesai', function ($id) {
+    DB::table('jadwal_pengiriman')->where('id', $id)->update(['status' => 'selesai', 'updated_at' => now()]);
+    return response()->json(['success' => true]);
+})->name('jadwal.selesai');
     Route::get('/armada/riwayat', function () {
     $riwayat = DB::table('jadwal_pengiriman')
         ->join('kendaraan', 'kendaraan.id', '=', 'jadwal_pengiriman.kendaraan_id')
@@ -275,6 +297,7 @@ Route::middleware(AuthSiPanen::class . ':petugas')->group(function () {
             'kendaraan.jenis',
             'kurir.nama as nama_kurir'
         )
+        ->where('jadwal_pengiriman.status', 'selesai')
         ->orderByDesc('jadwal_pengiriman.tanggal')
         ->get();
     return view('armada.riwayat', compact('riwayat'));
